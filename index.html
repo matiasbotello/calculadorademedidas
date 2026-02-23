@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversor</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: grey;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; margin: 0; transition: 0.3s;
+}
+#box {
+    text-align: center; padding: 20px; border-radius: 10px;
+    background-color: rgba(0,0,0,0.2);
+}
+input, select, button {
+    margin: 5px; padding: 10px 15px; border-radius: 50px; border: none;
+}
+p { color: white; font-weight: bold; }
+
+/* Temas */
+.tema1 { --c1: rgba(255,0,0,0.7); --c2: rgb(255,180,254); --c3: rgba(108,250,139,0.7); }
+.tema2 { --c1: rgba(255,192,203,0.7); --c2: rgb(255,240,245); --c3: rgba(255,105,180,0.7); }
+.tema3 { --c1: rgba(50,50,50,0.7); --c2: #f0f0f0; --c3: rgba(100,100,100,0.7); }
+.auto  { --c1: rgba(240,240,240,0.9); --c2: #000; --c3: rgba(0,120,215,0.8); }
+
+input, select { background-color: var(--c1); color: var(--c2); }
+button { background-color: var(--c3); color: var(--c2); cursor: pointer; }
+</style>
+</head>
+
+<body class="auto">
+<div id="box">
+    <select id="tema" onchange="cambiarTema(this.value)">
+        <option value="tema1">Aqua</option>
+        <option value="tema2">Rosa</option>
+        <option value="tema3">Oscuro</option>
+        <option value="auto" selected>Automático</option>
+    </select><br>
+
+    <input type="number" id="valor" placeholder="Valor">
+    <select id="origen">
+        <option value="">De</option><option value="m">m</option><option value="cm">cm</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option>
+    </select>
+    <select id="destino">
+        <option value="">A</option><option value="m">m</option><option value="cm">cm</option><option value="km">km</option><option value="in">in</option><option value="ft">ft</option>
+    </select>
+    <button onclick="convertir()">=</button>
+    <p id="res"></p>
+</div>
+
+<script>
+const aMetros = {m:1, cm:0.01, km:1000, in:0.0254, ft:0.3048};
+
+function convertir(){
+    const v = parseFloat(valor.value), o = origen.value, d = destino.value;
+    if(isNaN(v)||!o||!d) return res.textContent = "Completa todos los campos.";
+    const resultado = v * aMetros[o] / aMetros[d];
+    res.textContent = `Resultado: ${resultado.toLocaleString('es-AR')} ${d}`;
+}
+
+function cambiarTema(t){
+    document.body.className = t;
+}
+</script>
+</body>
+</html>
